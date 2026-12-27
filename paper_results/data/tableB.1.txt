@@ -1,0 +1,43 @@
+Table B.1
+Route costs. Counts are rounded for display. The MuSiQue row uses supplied subquestions. See Table 1 for route definitions.
+Task
+Retrieval route
+Work or cost definition
+Cumulative 𝐶op
+TREC DL
+BM25
+0
+0
+Dense fusion
+9.87 billion MACs
+0.0042
+Late interaction
+2.36 trillion MACs
+1
+Cross-encoder
+206.49 billion MACs
+0.0874
+FEVER
+BM25
+0 tokens
+0
+Bi-200
+31,420 tokens
+0.5093
+CE-20
+4,137 tokens
+0.067
+CE-100
+20,041 tokens
+0.3248
+Hybrid
+34,914 tokens
+0.5659
+2Wiki-Structured
+Summary/one-hop/two-hop/full/CE
+specified costs
+0∕0.16∕0.26∕0.55∕0.95
+MuSiQue
+MuSiQueV0/MuSiQueV1/MuSiQueV2/MuSiQueV3
+relative scoring work
+0∕0.0257∕0.2775∕1 (mean)

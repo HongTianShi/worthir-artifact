@@ -1,0 +1,51 @@
+Table A.2
+Route costs, index settings and candidate sets for the additional comparisons.
+Diagnostic
+Available routes and
+costs
+Frozen implementation
+Candidate-set
+constraint
+Dense-standard
+Summary/PQ/full; 0∕
+0.20∕0.58
+sentence-transformers/all-MiniLM-L6-v2; IVF–PQ
+𝑚= 24, 8 bits, 𝑛probe = 32; 𝑛list = 512∕256∕181∕433∕2048 for
+FiQA/SciFact/NFCorpus/ArguAna/ANTIQUE
+Common output
+constraint; 648/300/
+323/1,401/200
+queries.
+FiQA-
+Compression260
+Summary/binary/PQ;
+trunc-96/int8/
+trunc-192; full/CE;
+0∕0.08∕0.20∕0.26∕
+0.30∕0.40∕0.58∕1.03
+Normalized 384-d sentence-transformers/
+all-MiniLM-L6-v2; PQ: 512 lists, 𝑚= 24, 8 bits, probe 32,
+and 40,960 training rows; CE reranks full-dense top 50
+Same 260-query
+intersection; all
+routes emit top 10.
+Systems260
+Compression route set
+with HNSW-16/
+HNSW-64 at
+0.1375∕0.25
+FAISS IndexHNSWFlat(384,32,IP), efSearch=16/64;
+HNSW-64 adds 0.1125 after HNSW-16
+Replaces the two
+truncation routes;
+other routes
+unchanged.
+Hyperlink10k
+Summary/context/
+one-hop/two-hop/full
+pool; 0∕0.08∕0.20∕0.34∕
+0.55
+Frozen 5.99M-title, 7.02-GB hyperlink corpus
+Expansion is limited
+to the local
+candidate pool.

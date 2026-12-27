@@ -1,46 +1,25 @@
-# 2026-08-16 论文结果
+# 修订稿复算说明
 
-**论文：** *WorthIR: An Evaluation Protocol for Cost-Aware Retrieval Routing*
+在仓库根目录运行 `python paper_results/run.py`，完成后打开 `paper_results/reproduced/INDEX.md`。已有 NumPy、pandas 和 PyArrow 时可以加 `--use-current-python` 离线复算。默认程序读取 4090 保存的逐题结果和部分固定汇总，不需要显卡。旧稿数据保留在 `aug2026/`。
 
-**论文版本：** 2026-08-16 submission
+FEVER 五路 ExtraTrees 比固定 CE-100 提高 1.13 个效用点。50.21% 是算子工作量降幅。表 6B 的两种模型可用 `python paper_results/refit_binary.py` 单独重训，需要 scikit-learn 1.6.1。
 
-**发布 artifact：** [v1.3.1](https://github.com/HongTianShi/worthir-artifact/releases/tag/v1.3.1)
+# Replaying the revised WorthIR results
 
-运行：
+Run `python paper_results/run.py` at the root of the downloaded repository with Python 3.10–3.13. The first run installs the locked packages in a local virtual environment. With NumPy, pandas and PyArrow already installed, use `python paper_results/run.py --use-current-python` for offline replay.
 
-```bash
-python run.py
+Open [the result index](reproduced/INDEX.md) after the run. [PAPER_MAP.md](PAPER_MAP.md) identifies the input and computation for each table and figure. The replay uses saved actions and outcomes, including run `4090_full_20261125`. It needs no GPU or external corpus. It does not repeat model inference or measure new latencies.
+
+At λ = 0.08, the FEVER five-route ExtraTrees gain over fixed CE-100 is **1.13 utility points** (95% CI 0.94 to 1.32). The 50.21% reduction measures operator work. CE-100 takes 176.56 ms on average in the recorded timing experiment. On 2Wiki-Retrieval, the depth policy gains 0.39 points with document-count cost and takes 143.39 ms versus 127.51 ms for fixed depth.
+
+## Optional refit for Table 6B
+
+With scikit-learn 1.6.1, NumPy, pandas and PyArrow installed, run:
+
+```sh
+python paper_results/refit_binary.py
 ```
 
-该命令从发布的 query--route ledgers、冻结路线选择和冻结诊断摘要复算论文结果；它不会下载原始语料、重建索引、训练模型或重新运行路线推理。本地环境使用 `requirements-lock.txt` 安装，其中固定并验证了全部直接与传递依赖；`requirements.txt` 保留为简短的人工可读依赖表。
+The script uses the original five development folds, selects hyperparameters by utility, and refits QPP-Ridge and ExtraTrees on 6,000 claims. It saves the decisions before loading held-out outcomes and compares both action vectors with the recorded run on 13,332 claims. For another run, specify a fresh directory with `--output`.
 
-输出会持续保存在：
-
-- `reproduced/INDEX.md`：全部论文图表的可点击总索引；
-- `reproduced/paper/figure1.pdf` 至 `figure7.pdf`；
-- `reproduced/paper/table1.csv` 至 `table6.csv`；
-- 按论文标签命名的附录文件，例如 `appendix_figure_e1.pdf`；
-- `reproduced/rqs/`：RQ2--RQ5 辅助结果；
-- `reproduced/validation.json`：执行命令、耗时与最终状态。
-
-## 正文结果
-
-| 项目 | 内容 | 输出 | 复现层级 |
-| --- | --- | --- | --- |
-| Figure 1 | WorthIR 评估协议 | `figure1.pdf` | 冻结稿件图片导出 |
-| Figure 2 | 效果--成本曲线 | `figure2.pdf` | 完整重绘 |
-| Figure 3 | FEVER 效用分解 | `figure3.pdf` | 完整重绘与算术闭合 |
-| Figure 4 | 路由机会贡献 | `figure4.pdf` | 完整重绘 |
-| Figure 5 | 成本偏好敏感性 | `figure5.pdf` | 完整重绘 |
-| Figure 6 | FEVER 重排序价值来源 | `figure6.pdf` | 完整重绘 |
-| Figure 7 | FEVER 在线延迟审计 | `figure7.pdf` | 完整重绘 |
-| Table 1 | 任务、路线与指标 | `table1.csv` | 冻结任务定义导出 |
-| Table 2 | 成本下的固定策略偏好 | `table2.csv` | 逐查询重算与诊断闭合 |
-| Table 3 | 跨任务路由比较 | `table3.csv` | 发布动作聚合与 Holm 检验闭合 |
-| Table 4 | FEVER 匹配路线集合 | `table4.csv` | 冻结动作摘要 |
-| Table 5 | 可恢复机会 | `table5.csv` | 算术闭合 |
-| Table 6 | 路线特定效用关联 | `table6.csv` | held-out 摘要闭合 |
-
-精确 caption、附录项目和文件要求见 [`PAPER_SPEC.json`](PAPER_SPEC.json)，人工可读的输入输出关系见 [`PAPER_MAP.md`](PAPER_MAP.md)。
-
-`analyses/` 保存 RQ2--RQ5 结果，`replays/` 保存任务 ledger 与评分器，`paper_reproduction/` 保存稿件输入和绘图程序，`full_replay/` 提供原始路线重建入口。仓库不包含大型语料、索引、模型权重和原始排名。
+The [August 2026 archive](aug2026/) preserves the previous submission. The current replay does not read that directory. For rebuilding retrieval routes with external resources, see [full_replay](full_replay/README.md).

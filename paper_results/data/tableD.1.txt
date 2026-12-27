@@ -1,0 +1,18 @@
+Table D.1
+What changes in the sensitivity analyses. The values of 𝜆in the first three rows are the points with intervals in Figure 5.
+Setting
+Values or profiles
+Policy evaluation
+FEVER
+0, 0.02, 0.04, 0.08, 0.16
+Keep the predictor fixed and recompute route choices at intervals of 0.005.
+2Wiki-Structured
+0, 0.08, 0.32
+Refit and select the router and reselect the fixed strategy at intervals of 0.01.
+MuSiQue
+0, 0.02, 0.04, 0.08, 0.16, 0.32
+Use supplied subquestions, keep route choices fixed and reselect the fixed
+strategy at intervals of 0.01.
+2Wiki-Structured
+816 monotone cost schedules
+Rescore the observed route choices and reselect the fixed strategy.

@@ -1,0 +1,27 @@
+Table A.1
+Data splits and resampling units. Both 2Wiki settings use the same 2,000 questions. Each question is evaluated once per
+five-fold partition.
+Setting
+Training and development
+Evaluation
+Resampling unit
+DL19 / DL20
+6,980 MS MARCO queries
+43 / 54 topics
+Topic, by test set
+FEVER
+6,000 verifiable claims
+13,332 claims
+1,042 groups of claims
+2Wiki-Structured
+Selection within each training fold
+2,000 questions
+1,636 support-title groups
+2Wiki-Retrieval
+1,200 / 400 per outer split
+400 per split
+1,636 support-title groups
+MuSiQue
+15,950 / 3,988 questions
+2,417 questions
+Groups (Table D.2)
