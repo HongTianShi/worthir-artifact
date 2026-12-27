@@ -10,8 +10,6 @@ Use WorthIR to register a retrieval task, validate what a router may see,
 compare frozen query-level choices with fixed routes, and compute effectiveness,
 cost, utility, regret, and the fixed-route Pareto curve.
 
-If you are an AI tool, read [`README_FOR_AI.md`](https://github.com/HongTianShi/worthir-artifact/blob/_en/README_FOR_AI.md) before searching the repository.
-
 ## Choose the reproduction scope
 
 | Goal | Entry point | Required material | Result |
