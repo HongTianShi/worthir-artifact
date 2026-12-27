@@ -68,25 +68,13 @@ def main() -> None:
     output = args.output_dir.resolve()
     output.mkdir(parents=True, exist_ok=True)
     report = output / "validation.json"
-    run(
-        [
-            str(python),
-            str(ROOT / "scripts" / "validate_results.py"),
-            "--root",
-            str(ROOT),
-            "--output",
-            str(report),
-            "--work-dir",
-            str(output),
-        ]
-    )
+    run([str(python), str(ROOT / "replay.py"), str(output)])
     result = json.loads(report.read_text(encoding="utf-8"))
     if result.get("status") != "PASS":
         raise SystemExit(f"Validation failed; see {report}")
     print("PASS: paper results recomputed from released ledgers and frozen readouts")
     print(f"Result index: {output / 'INDEX.md'}")
     print(f"Paper figures and tables: {output / 'paper'}")
-    print(f"RQ2--RQ5 summaries: {output / 'rqs'}")
     print(f"Validation report: {report}")
 
 

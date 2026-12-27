@@ -1,47 +1,22 @@
-# Paper result map
+# Input and output map
 
-This map applies only to:
+Run `python paper_results/run.py`. Inputs are under `paper_results/data/`. CSV outputs under `paper_results/reproduced/paper/` follow the revised numbering. Match rows by their labels. One point equals 0.01 in raw utility. The file `validation.json` lists the outputs checked against the rounded manuscript values in `data/reported.json`. Each check specifies decimal places followed by values in output order. A null skips an unreported comparison.
 
-- **Paper:** *WorthIR: An Evaluation Protocol for Cost-Aware Retrieval Routing*
-- **Version:** 2026-08-16 submission
-- **Artifact release:** [v1.2.1](https://github.com/HongTianShi/worthir-artifact/releases/tag/v1.2.1)
+| Item | Source and computation |
+|---|---|
+| Tables 2–3 | TREC DL topic outcomes in `topics.parquet` give fixed-route winners, disagreement rates, query bootstrap intervals and regret. FiQA uses the eight saved route means in `fiqa.csv`. |
+| Table 4 | FEVER uses action vectors from `fever.npz`. The other tasks use stored policy summaries in `other_policies.csv`. |
+| Table 5 | `huo.parquet` pairs two depth policies within each ranking, input and query set. The replay computes utility at λ = 0.08 and resamples paired queries 10,000 times. `when.parquet` supplies the separate binary TREC comparison. |
+| Tables 6A, 7 | `fever.py` evaluates the recorded choices against each claim's five route outcomes, resamples the 1,042 groups and summarizes five ARR seeds. Relative intervals recompute the reference mean for each draw. See also `fever_headline.csv`, `paired_policies.csv` and `arr_seeds.csv`. |
+| Table 6B | The December binary refit uses the same 4090 outcomes. The default replay pairs `binary_frozen_decisions` with `binary_evaluator`. Optional refitting uses `binary_development`, `development_folds.csv` and `binary_routing`. |
+| Table 8 | `nfcorpus.parquet` gives per-query nDCG, reciprocal rank and route and router times. Replay uses the ARR utility definition. |
+| Table 9 | `generated.parquet` includes subquestion generation in elapsed time. Resampling uses 165 groups. The supplied-subquestion analysis uses 179 groups separately. |
+| Tables 10A–B | `depth` and `compiled` contain selected actions on 2,000 questions. `wiki_contrasts.csv` also covers the nDCG@4 control and the separate supplied-candidate comparison in `structured`. The bootstrap seeds are 20260730 for corpus retrieval and 20261117 for supplied candidates. |
+| Table 11 | FEVER uses claim-level utility and oracle choices. Other rows use saved fixed, adaptive and oracle summaries in `other_gaps.csv`. `depth_recovery.csv` gives the separate corpus retrieval result. |
+| Table 12 | Saved route correlations from `route_correlations.csv`. The separate `structured_diagnostic.csv` computes AUC and recovery for 200 switches from `diagnostic.parquet`. |
+| Table B.2 | Mean recorded elapsed times from `fever.npz` and `runtime.parquet`. FEVER uses 13,332 claims per route. 2Wiki uses 40 questions per fold per policy. |
+| Table D.3 | Paired ARR means from `topic_arr` and `topics`. The reference text retains the published intervals. |
+| Tables E.1–E.4 | FEVER expected-cost comparisons and near-tie sensitivity are recomputed. Other tasks use saved contrasts and tolerance summaries. Hard budgets and recurrence use `hard_budget.csv` and `recurrence.csv`. |
+| Figures 2–5 | CSV outputs cover route means, FEVER permutations, utility contributions and sensitivity to λ. FEVER uses claim records. Other tasks use stored route means, group totals or curves. PNGs for Figures 1–5 are the manuscript images, copied without redrawing. Figure 2 has two image files. |
 
-`PAPER_SPEC.json` is the machine-readable source of truth. `python run.py`
-checks that every item below is produced and writes a clickable
-`reproduced/INDEX.md`.
-
-## Main paper
-
-| Paper item | Primary released input | Output | Reproduction level |
-| --- | --- | --- | --- |
-| Figure 1 | `paper_reproduction/assets/figure1.png` | `reproduced/paper/figure1.pdf` | Frozen manuscript asset export |
-| Figure 2 | TREC-DL and structured route ledgers; FEVER frozen actions; FiQA diagnostic results | `reproduced/paper/figure2.pdf` | Complete redraw |
-| Figure 3 | `paper_reproduction/inputs/figure3_decomposition.csv` | `reproduced/paper/figure3.pdf` | Complete redraw and arithmetic closure |
-| Figure 4 | `analyses/rq3_utility_sources/data/query_strata.csv` | `reproduced/paper/figure4.pdf` | Complete redraw |
-| Figure 5 | `analyses/rq4_robustness/data/cost_preference_curves.csv` | `reproduced/paper/figure5.pdf` | Complete redraw |
-| Figure 6 | `analyses/rq5_route_value/data/rq5_fever_gold_rank_band_routes.csv` | `reproduced/paper/figure6.pdf` | Complete redraw |
-| Figure 7 | FEVER latency and matched-policy results | `reproduced/paper/figure7.pdf` | Complete redraw |
-| Table 1 | Registered task and route descriptions | `reproduced/paper/table1.csv` | Frozen task-specification export |
-| Table 2 | TREC-DL query--route ledgers and FiQA diagnostic results | `reproduced/paper/table2.csv` | Per-query recomputation and diagnostic closure |
-| Table 3 | Cross-task policy summaries and Holm tests | `reproduced/paper/table3.csv` | Released-action aggregation and test closure |
-| Table 4 | FEVER matched-route-set results | `reproduced/paper/table4.csv` | Frozen-action summary and manuscript-interval check |
-| Table 5 | `paper_reproduction/inputs/table3_recoverability.csv` | `reproduced/paper/table5.csv` | Arithmetic closure |
-| Table 6 | Held-out route-value summaries | `reproduced/paper/table6.csv` | Summary closure |
-
-Table numbers refer to the 2026-08-16 paper. Internal RQ filenames are not
-paper table numbers.
-
-## Appendix
-
-Appendix outputs use paper labels directly:
-
-- Tables A.1--A.2: `appendix_table_a1.csv`, `appendix_table_a2.csv`
-- Tables B.1--B.2: `appendix_table_b1.csv`, `appendix_table_b2.csv`
-- Table C.1: `appendix_table_c1.csv`
-- Tables D.1--D.2: `appendix_table_d1.csv`, `appendix_table_d2.csv`
-- Tables E.1--E.6: `appendix_table_e1.csv` through `appendix_table_e6.csv`
-- Figures E.1--E.2: `appendix_figure_e1.pdf`, `appendix_figure_e2.pdf`
-- Figures F.1--F.2: `appendix_figure_f1.pdf`, `appendix_figure_f2.pdf`
-
-The generated `reproduced/INDEX.md` records the caption, output, status, and
-reproduction level for every item.
+Table 1 and Tables A.1, A.2, B.1, D.1 and D.2 are reference text for the experimental settings. Copying a text or image file is not counted as a numerical check.

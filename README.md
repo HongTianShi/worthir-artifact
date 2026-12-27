@@ -1,5 +1,7 @@
 # WorthIR
 
+**Revised manuscript · RTX 4090.** Run `python paper_results/run.py` from the repository root. See [the replay guide](paper_results/README.md) for the data and [the paper map](paper_results/PAPER_MAP.md) for coverage.
+
 [English](https://github.com/HongTianShi/worthir-artifact/tree/_en) | [简体中文](https://github.com/HongTianShi/worthir-artifact/tree/zh-cn)
 
 [![CI](https://github.com/HongTianShi/worthir-artifact/actions/workflows/validate.yml/badge.svg?branch=_en)](https://github.com/HongTianShi/worthir-artifact/actions/workflows/validate.yml)
@@ -15,7 +17,7 @@ cost, utility, regret, and the fixed-route Pareto curve.
 | Goal | Entry point | Required material | Result |
 |---|---|---|---|
 | Try WorthIR or evaluate a custom task | PyPI package | Built-in demo or your task CSV files | Runnable contract validation, scoring, comparison, and organizer analysis |
-| Recompute the paper results | Pinned source tree and released query--route ledgers | Files included under `paper_results/` | Exact closure of the released tables and figures |
+| Recompute the paper results | Current source tree and recorded outcomes | Files included under `paper_results/` | Recomputed statistics and archived figure files |
 | Rebuild original retrieval routes | Source tree plus external corpora, indexes, and models | FiQA-Compression260 is the complete reference implementation; other tasks require their registered resources and an adapter | New query--route outcomes followed by WorthIR validation |
 
 ## Start from zero
@@ -29,10 +31,10 @@ worthir demo-custom
 
 If `worthir` is not on `PATH`, run `python -m worthir demo-custom`.
 
-To use the pinned source tree instead:
+To use the current source tree instead:
 
 ```bash
-git clone --branch v1.3.1 --depth 1 https://github.com/HongTianShi/worthir-artifact.git
+git clone --branch _en --depth 1 https://github.com/HongTianShi/worthir-artifact.git
 cd worthir-artifact
 ./worthir demo-custom
 ```
@@ -136,8 +138,7 @@ are not part of the core PyPI wheel:
 python paper_results/run.py
 ```
 
-Open `paper_results/reproduced/INDEX.md`. It links every paper figure and table
-to its input, command, output, and reproduction level.
+Open `paper_results/reproduced/INDEX.md`. The [paper map](paper_results/PAPER_MAP.md) distinguishes computations from saved summaries.
 
 ## Rebuild retrieval routes
 
