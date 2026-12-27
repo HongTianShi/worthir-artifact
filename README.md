@@ -9,8 +9,6 @@
 使用 WorthIR 可以登记检索任务、检查 Router 能看到哪些信息、比较冻结的逐查询
 选择与固定路线，并计算有效性、成本、效用、遗憾和固定路线 Pareto 曲线。
 
-如果你使用 AI 工具检索本项目，请先阅读 [`README_FOR_AI.md`](https://github.com/HongTianShi/worthir-artifact/blob/zh-cn/README_FOR_AI.md)。
-
 ## 选择复现范围
 
 | 目标 | 入口 | 所需材料 | 得到的结果 |
