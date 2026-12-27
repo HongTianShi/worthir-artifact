@@ -1,10 +1,10 @@
 # Input and output map
 
-Run `python paper_results/run.py`. Inputs are under `paper_results/data/`. CSV outputs under `paper_results/reproduced/paper/` follow the revised numbering. Match rows by their labels. One point equals 0.01 in raw utility. The file `validation.json` lists the outputs checked against the rounded manuscript values in `data/reported.json`. Each check specifies decimal places followed by values in output order. A null skips an unreported comparison.
+Run `python paper_results/run.py`. Inputs are under `paper_results/data/`. CSV outputs under `paper_results/reproduced/paper/` follow the revised numbering. Match rows by their labels. One point equals 0.01 in raw utility. The file `validation.json` lists the outputs checked against the rounded manuscript values in `data/reported.json`. Table 2 checks route names. Numerical checks specify decimal places followed by values in output order. A null skips an unreported comparison.
 
 | Item | Source and computation |
 |---|---|
-| Tables 2–3 | TREC DL topic outcomes in `topics.parquet` give fixed-route winners, disagreement rates, query bootstrap intervals and regret. FiQA uses the eight saved route means in `fiqa.csv`. |
+| Tables 2–3 | For both DL19 and DL20, Table 2 selects the best fixed routes by mean nDCG@10 and mean utility on 6,980 MS MARCO development queries (`msmarco_dev.parquet`, see `table2_development.csv`). Table 3 uses held-out topics in `topics.parquet` for disagreement rates, bootstrap intervals and regret. FiQA uses the eight saved route means in `fiqa.csv`. |
 | Table 4 | FEVER uses action vectors from `fever.npz`. The other tasks use stored policy summaries in `other_policies.csv`. |
 | Table 5 | `huo.parquet` pairs two depth policies within each ranking, input and query set. The replay computes utility at λ = 0.08 and resamples paired queries 10,000 times. `when.parquet` supplies the separate binary TREC comparison. |
 | Tables 6A, 7 | `fever.py` evaluates the recorded choices against each claim's five route outcomes, resamples the 1,042 groups and summarizes five ARR seeds. Relative intervals recompute the reference mean for each draw. See also `fever_headline.csv`, `paired_policies.csv` and `arr_seeds.csv`. |

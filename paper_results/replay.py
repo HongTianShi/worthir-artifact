@@ -47,6 +47,17 @@ def pair(frame, first, second, seed=20260730):
 
 
 def trec():
+    # Table 2 selects both fixed routes once, before evaluating either test set.
+    dev = load("msmarco_dev")
+    assert dev.query_uid.nunique() == 6980 and dev.route_id.nunique() == 4
+    assert not dev.duplicated(["query_uid", "route_id"]).any() and len(dev) == 6980 * 4
+    dev["utility"] = dev.raw_ndcg_at_10 - 0.08 * dev.C_op
+    dev_means = dev.groupby("route_id")[["raw_ndcg_at_10", "C_op", "utility"]].mean()
+    dev_means = dev_means.sort_values("C_op")
+    save("table2_development", dev_means.reset_index())
+    best_quality = dev_means.raw_ndcg_at_10.idxmax()
+    best_utility = dev_means.utility.idxmax()
+
     data = load("topics")
     fixed, disagreement = [], []
     for year, q in data.groupby("year"):
@@ -67,7 +78,7 @@ def trec():
         rng = np.random.default_rng(20260730)
         rates = hit[rng.integers(0, len(hit), (10000, len(hit)))].mean(1)
         lo, hi = np.quantile(100 * rates, [0.025, 0.975])
-        fixed.append([year, quality.mean().idxmax(), utility.mean().idxmax()])
+        fixed.append([year, best_quality, best_utility])
         disagreement.append(
             [year, len(hit), hit.sum(), 100 * hit.mean(), lo, hi, 100 * loss.mean()]
         )
@@ -285,6 +296,9 @@ def validate():
     for table, columns in checks.items():
         frame = results[table]
         for column, expected in columns.items():
+            if table == "table2":
+                np.testing.assert_array_equal(frame[column], expected)
+                continue
             digits, *values = expected
             selected = [i for i, v in enumerate(values) if v is not None]
             np.testing.assert_allclose(

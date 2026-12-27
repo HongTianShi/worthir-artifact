@@ -1,4 +1,8 @@
 {
+  "table2": {
+    "best_effectiveness": ["cross_encoder", "cross_encoder", "cross-encoder"],
+    "best_utility": ["cross_encoder", "cross_encoder", "int8 dense"]
+  },
   "table3": {
     "disagreements": [0, 13, 14],
     "low_pct": [2, 16.28, 14.81],
